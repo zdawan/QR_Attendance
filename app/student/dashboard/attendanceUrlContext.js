@@ -634,6 +634,17 @@ export function getAttendanceRouteStatus(value) {
   return "ready";
 }
 
+export function getAttendanceRouteStatusMessage(value) {
+  const status = getAttendanceRouteStatus(value);
+  const messages = {
+    ready: "Attendance route is ready to share.",
+    insecure: "Use HTTPS before sharing this attendance route.",
+    unavailable: "This attendance route is not available for sharing.",
+    unassigned: "This URL is not assigned to a student or faculty route.",
+  };
+  return messages[status];
+}
+
 const urlContextParsing = {
   ROUTE_KINDS,
   createRouteAudit,
@@ -641,7 +652,7 @@ const urlContextParsing = {
   createRoutePreview,
   getAttendanceRouteContext,
   getAttendanceRouteLabel,
- getAttendanceRouteMetadata, getAttendanceRouteStatus,
+ getAttendanceRouteMetadata, getAttendanceRouteStatus, getAttendanceRouteStatusMessage,
   getContextSummary,
   getRouteBreadcrumbs,
   getRouteContext,
