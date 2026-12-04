@@ -83,11 +83,11 @@ export default function FacultyLoginPage() {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
-              <Label htmlFor="email">Faculty email</Label>
+              <Label htmlFor="email" className="font-medium">Faculty email</Label>
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required aria-required="true"/>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Faculty password</Label>
+              <Label htmlFor="password" className="font-medium">Faculty password</Label>
               <div className="relative">
                 <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" enterKeyHint="done" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="pr-10" required aria-required="true"/>
                 <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide faculty password" : "Show faculty password"} title={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
