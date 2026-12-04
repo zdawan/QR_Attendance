@@ -101,7 +101,7 @@ export default function FacultyLoginPage() {
           </form>
         </CardContent>
         <CardFooter className="flex flex-col space-y-4">
-          <div className="text-center text-sm text-slate-600" aria-label="Faculty demo credentials">
+          <div className="text-center text-sm text-slate-700" aria-label="Faculty demo credentials">
             <p>Demo Credentials (testing only):</p>
             <p>Email: faculty@institution.edu</p>
             <p>Password: faculty123</p>
