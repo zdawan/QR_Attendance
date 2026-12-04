@@ -83,7 +83,7 @@ export default function FacultyLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+              <Input id="email" name="email" type="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
