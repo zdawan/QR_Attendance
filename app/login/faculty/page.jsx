@@ -38,7 +38,7 @@ export default function FacultyLoginPage() {
                 }));
                 toast({
                     title: "Login successful",
-                    description: "Welcome back, Faculty!",
+                    description: "Welcome back, Faculty! Opening your dashboard now.",
                 });
                 // Redirect to dashboard
                 router.push("/dashboard");
