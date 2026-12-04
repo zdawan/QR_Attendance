@@ -38,7 +38,7 @@ export default function FacultyLoginPage() {
                 }));
                 toast({
                     title: "Login successful",
-                    description: "Welcome back, Faculty!",
+                    description: "Welcome back, Faculty! Opening your dashboard now.",
                 });
                 // Redirect to dashboard
                 router.push("/dashboard");
@@ -83,13 +83,13 @@ export default function FacultyLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" enterKeyHint="done" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+              <Input id="password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" enterKeyHint="done" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading}>
+            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
