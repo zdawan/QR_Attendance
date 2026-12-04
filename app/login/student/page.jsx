@@ -9,6 +9,10 @@ import { Label } from "@/components/ui/label";
 import { QrCode, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getStudentByRegisterNumber } from "@/lib/virtual-storage";
+import { getStudentLoginPolicySummary } from "./StudentLoginPolicy";
+
+const studentLoginPolicy = getStudentLoginPolicySummary();
+
 export default function StudentLoginPage() {
     const [registerNumber, setRegisterNumber] = useState("");
     const [password, setPassword] = useState("");
@@ -81,7 +85,7 @@ export default function StudentLoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" data-login-role={studentLoginPolicy.role} data-access-rules={studentLoginPolicy.access.total}>
             <div className="space-y-2">
               <Label htmlFor="registerNumber">Register Number</Label>
               <Input id="registerNumber" placeholder="e.g. 71812205107" value={registerNumber} onChange={(e) => setRegisterNumber(e.target.value)} required/>
