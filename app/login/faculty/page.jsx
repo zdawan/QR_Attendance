@@ -89,7 +89,7 @@ export default function FacultyLoginPage() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" name="password" type="password" autoComplete="current-password" enterKeyHint="done" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading}>
+            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
