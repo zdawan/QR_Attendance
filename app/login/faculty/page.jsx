@@ -104,3 +104,4 @@ export default function FacultyLoginPage() {
       </Card>
     </div>);
 }
+// Faculty authentication page with accessible navigation and form controls.
