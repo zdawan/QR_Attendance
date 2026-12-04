@@ -8,9 +8,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { QrCode, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { getFacultyLoginPolicySummary } from "./FacultyLoginPolicy";
+import { getFacultyLoginReadiness } from "./FacultyLoginPolicy";
 
-const facultyLoginPolicy = getFacultyLoginPolicySummary();
+const facultyLoginPolicy = getFacultyLoginReadiness();
 
 export default function FacultyLoginPage() {
     const [email, setEmail] = useState("");
@@ -85,7 +85,7 @@ export default function FacultyLoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help" data-login-role={facultyLoginPolicy.role} data-access-rules={facultyLoginPolicy.access.total}>
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help" data-login-role={facultyLoginPolicy.role} data-access-rules={facultyLoginPolicy.access.total} data-login-policy-status={facultyLoginPolicy.routeGuard.supportsRoles ? "ready" : "review"}>
             <div className="space-y-2">
               <Label htmlFor="email" className="font-medium">Faculty email</Label>
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required aria-required="true"/>
