@@ -75,12 +75,12 @@ export default function FacultyLoginPage() {
             </div>
           </div>
           <CardTitle className="text-2xl">Faculty Login</CardTitle>
-          <CardDescription>
+          <CardDescription id="faculty-login-help">
             Enter your email and password to access your account
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" name="email" type="email" autoComplete="email" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
