@@ -74,20 +74,20 @@ export default function FacultyLoginPage() {
               <QrCode className="h-5 w-5 text-slate-800" aria-hidden="true"/>
             </div>
           </div>
-          <CardTitle className="text-2xl">Faculty Login</CardTitle>
+          <CardTitle className="text-2xl">Faculty Account Login</CardTitle>
           <CardDescription id="faculty-login-help">
-            Enter your email and password to access your account
+            Enter your email and password to access your account.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Faculty email</Label>
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" enterKeyHint="done" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+              <Label htmlFor="password">Faculty password</Label>
+              <Input id="password" name="password" type="password" autoComplete="current-password" autoCapitalize="none" autoCorrect="off" enterKeyHint="done" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required/>
             </div>
             <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
@@ -96,7 +96,7 @@ export default function FacultyLoginPage() {
         </CardContent>
         <CardFooter className="flex flex-col space-y-4">
           <div className="text-center text-sm text-slate-600">
-            <p>Demo Credentials:</p>
+            <p>Demo Credentials (testing only):</p>
             <p>Email: faculty@institution.edu</p>
             <p>Password: faculty123</p>
           </div>
