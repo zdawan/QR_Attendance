@@ -66,7 +66,7 @@ export default function FacultyLoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center text-sm text-slate-600 hover:text-slate-900">
+            <Link href="/" className="inline-flex items-center text-sm text-slate-600 hover:text-slate-900" aria-label="Return to the home page">
               <ArrowLeft className="mr-2 h-4 w-4"/>
               Back to home
             </Link>
