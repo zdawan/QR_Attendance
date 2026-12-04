@@ -29,7 +29,7 @@ export default function FacultyLoginPage() {
             // Simulate authentication delay
             await new Promise((resolve) => setTimeout(resolve, 1000));
             // Check credentials against demo users
-            const user = demoUsers.find((user) => user.email === email && user.password === password);
+            const user = demoUsers.find((user) => user.email === email.trim() && user.password === password);
             if (user) {
                 localStorage.setItem("user", JSON.stringify({
                     email: user.email,
@@ -46,7 +46,7 @@ export default function FacultyLoginPage() {
             else {
                 toast({
                     title: "Login failed",
-                    description: "Invalid email or password. Try the demo credentials.",
+                    description: "Please check your email and password, then try again.",
                     variant: "destructive",
                 });
             }
@@ -75,19 +75,19 @@ export default function FacultyLoginPage() {
             </div>
           </div>
           <CardTitle className="text-2xl">Faculty Login</CardTitle>
-          <CardDescription>
+          <CardDescription id="faculty-login-help">
             Enter your email and password to access your account
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" name="email" type="email" autoComplete="email" placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+              <Input id="email" name="email" type="email" autoComplete="email" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+              <Input id="password" name="password" type="password" autoComplete="current-password" enterKeyHint="done" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
             </div>
             <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading}>
               {isLoading ? "Signing in..." : "Login"}
