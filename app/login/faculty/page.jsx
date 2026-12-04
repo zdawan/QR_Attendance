@@ -106,3 +106,4 @@ export default function FacultyLoginPage() {
 }
 // Faculty authentication page with accessible navigation and form controls.
 // The page uses the shared dashboard redirect after successful faculty authentication.
+// Faculty login keeps authentication feedback visible through the shared toast system.
