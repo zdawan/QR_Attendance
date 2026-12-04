@@ -71,7 +71,7 @@ export default function FacultyLoginPage() {
               Back to home
             </Link>
             <div className="flex items-center gap-2">
-              <QrCode className="h-5 w-5 text-slate-800"/>
+              <QrCode className="h-5 w-5 text-slate-800" aria-hidden="true"/>
             </div>
           </div>
           <CardTitle className="text-2xl">Faculty Login</CardTitle>
@@ -83,11 +83,11 @@ export default function FacultyLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+              <Input id="email" type="email" autoComplete="email" placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+              <Input id="password" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
             </div>
             <Button type="submit" className="w-full" disabled={isLoading}>
               {isLoading ? "Logging in..." : "Login"}
@@ -105,3 +105,5 @@ export default function FacultyLoginPage() {
     </div>);
 }
 // Faculty authentication page with accessible navigation and form controls.
+// The page uses the shared dashboard redirect after successful faculty authentication.
+// Faculty login keeps authentication feedback visible through the shared toast system.
