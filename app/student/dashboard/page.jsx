@@ -6,7 +6,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Calendar, Clock, QrCode, History, CheckCircle2, XCircle, BookOpen, BarChart3 } from "lucide-react";
 import { StudentLayout } from "@/components/student-layout";
 import { QrScanner } from "@/components/qr-scanner";
-import { getStudentAttendanceStats, getStudentClasses } from "@/lib/virtual-storage";
+import { getStudentAttendanceHistory, getStudentAttendanceStats, getStudentClasses } from "@/lib/virtual-storage";
+import { createAttendanceInsights } from "@/lib/attendance-insights";
+import AttendanceInsightsPanel from "@/components/attendance-insights-panel";
 import { getAttendanceWorkflowHealth } from "./attendanceWorkflowRegistry";
 
 const workflowHealth = getAttendanceWorkflowHealth();
@@ -21,6 +23,7 @@ export default function StudentDashboardPage() {
         lastAttendance: "",
     });
     const [classes, setClasses] = useState([]);
+    const [insights, setInsights] = useState(null);
     const router = useRouter();
     useEffect(() => {
         // Check if user is logged in
@@ -38,6 +41,7 @@ export default function StudentDashboardPage() {
         // Get attendance statistics for the student
         const attendanceStats = getStudentAttendanceStats(parsedUser.id);
         setStats(attendanceStats);
+        setInsights(createAttendanceInsights(getStudentAttendanceHistory(parsedUser.id)));
         // Get student classes
         const studentClasses = getStudentClasses(parsedUser.id);
         setClasses(studentClasses);
@@ -117,6 +121,8 @@ export default function StudentDashboardPage() {
             </span>
           </CardContent>
         </Card>
+
+        <AttendanceInsightsPanel insights={insights} />
 
         <Tabs defaultValue="scan" className="space-y-4">
           <TabsList className="grid w-full grid-cols-2">
