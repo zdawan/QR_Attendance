@@ -7,6 +7,10 @@ import { Calendar, Clock, QrCode, History, CheckCircle2, XCircle, BookOpen, BarC
 import { StudentLayout } from "@/components/student-layout";
 import { QrScanner } from "@/components/qr-scanner";
 import { getStudentAttendanceStats, getStudentClasses } from "@/lib/virtual-storage";
+import { getAttendanceWorkflowHealth } from "./attendanceWorkflowRegistry";
+
+const workflowHealth = getAttendanceWorkflowHealth();
+
 export default function StudentDashboardPage() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -99,6 +103,20 @@ export default function StudentDashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        <Card className="border-indigo-100 bg-indigo-50/70 shadow-sm">
+          <CardContent className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-indigo-950">Attendance workflow ready</p>
+              <p className="text-xs text-indigo-700">
+                QR scanning, checklist recovery, privacy review, and local reporting are connected.
+              </p>
+            </div>
+            <span className="w-fit rounded-full bg-white px-3 py-1 text-xs font-semibold text-indigo-700 shadow-sm">
+              {workflowHealth.readyModules}/{workflowHealth.totalModules} modules active
+            </span>
+          </CardContent>
+        </Card>
 
         <Tabs defaultValue="scan" className="space-y-4">
           <TabsList className="grid w-full grid-cols-2">
