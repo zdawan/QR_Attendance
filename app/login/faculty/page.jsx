@@ -105,3 +105,4 @@ export default function FacultyLoginPage() {
     </div>);
 }
 // Faculty authentication page with accessible navigation and form controls.
+// The page uses the shared dashboard redirect after successful faculty authentication.
