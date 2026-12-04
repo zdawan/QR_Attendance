@@ -66,7 +66,7 @@ export default function FacultyLoginPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="space-y-1">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center text-sm text-slate-600 hover:text-slate-900">
+            <Link href="/" className="inline-flex items-center text-sm text-slate-600 hover:text-slate-900" aria-label="Return to the home page">
               <ArrowLeft className="mr-2 h-4 w-4"/>
               Back to home
             </Link>
@@ -80,17 +80,17 @@ export default function FacultyLoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" autoComplete="email" placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+              <Input id="email" name="email" type="email" autoComplete="email" placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
-              <Input id="password" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
+              <Input id="password" name="password" type="password" autoComplete="current-password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required/>
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? "Logging in..." : "Login"}
+            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading}>
+              {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
         </CardContent>
