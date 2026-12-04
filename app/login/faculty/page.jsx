@@ -76,7 +76,7 @@ export default function FacultyLoginPage() {
           </div>
           <CardTitle className="text-2xl">Faculty Login</CardTitle>
           <CardDescription id="faculty-login-help">
-            Enter your email and password to access your account
+            Enter your email and password to access your account.
           </CardDescription>
         </CardHeader>
         <CardContent>
