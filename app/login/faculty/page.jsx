@@ -64,10 +64,10 @@ export default function FacultyLoginPage() {
         }
     };
     return (<div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-50 via-white to-slate-100 p-4">
-      <Card className="w-full max-w-md shadow-md">
+      <Card className="w-full max-w-md px-1 shadow-md sm:px-2">
         <CardHeader className="space-y-2">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center text-sm text-slate-700 hover:text-slate-900" aria-label="Return to the home page">
+            <Link href="/" className="inline-flex items-center text-sm text-slate-700 transition-colors duration-200 hover:text-slate-900" aria-label="Return to the home page">
               <ArrowLeft className="mr-2 h-4 w-4"/>
               Back to home
             </Link>
@@ -75,8 +75,8 @@ export default function FacultyLoginPage() {
               <QrCode className="h-5 w-5 text-slate-800" aria-hidden="true"/>
             </div>
           </div>
-          <CardTitle className="text-2xl">Faculty Account Login</CardTitle>
-          <CardDescription id="faculty-login-help">
+          <CardTitle className="text-2xl tracking-tight">Faculty Account Login</CardTitle>
+          <CardDescription id="faculty-login-help" className="leading-relaxed">
             Enter your email and password to access your account.
           </CardDescription>
         </CardHeader>
@@ -95,7 +95,7 @@ export default function FacultyLoginPage() {
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full rounded-md" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
+            <Button type="submit" className="min-h-11 w-full rounded-md transition-colors duration-200" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
