@@ -29,7 +29,7 @@ export default function FacultyLoginPage() {
             // Simulate authentication delay
             await new Promise((resolve) => setTimeout(resolve, 1000));
             // Check credentials against demo users
-            const user = demoUsers.find((user) => user.email === email && user.password === password);
+            const user = demoUsers.find((user) => user.email === email.trim() && user.password === password);
             if (user) {
                 localStorage.setItem("user", JSON.stringify({
                     email: user.email,
