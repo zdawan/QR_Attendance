@@ -626,6 +626,14 @@ export function getAttendanceRouteMetadata(value) {
   };
 }
 
+export function getAttendanceRouteStatus(value) {
+  const metadata = getAttendanceRouteMetadata(value);
+  if (metadata.role === "unknown") return "unassigned";
+  if (!metadata.secure) return "insecure";
+  if (!metadata.shareable) return "unavailable";
+  return "ready";
+}
+
 const urlContextParsing = {
   ROUTE_KINDS,
   createRouteAudit,
@@ -633,7 +641,7 @@ const urlContextParsing = {
   createRoutePreview,
   getAttendanceRouteContext,
   getAttendanceRouteLabel,
-  getAttendanceRouteMetadata,
+ getAttendanceRouteMetadata, getAttendanceRouteStatus,
   getContextSummary,
   getRouteBreadcrumbs,
   getRouteContext,
