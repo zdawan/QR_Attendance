@@ -88,7 +88,7 @@ export default function FacultyLoginPage() {
             </div>
             <div className="space-y-2">
               <Label htmlFor="password" className="font-medium">Faculty password</Label>
-              <div className="relative">
+              <div className="relative rounded-md focus-within:ring-2 focus-within:ring-slate-200">
                 <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" enterKeyHint="done" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="pr-10" required aria-required="true"/>
                 <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide faculty password" : "Show faculty password"} title={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
                   {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true"/> : <Eye className="h-4 w-4" aria-hidden="true"/>}
