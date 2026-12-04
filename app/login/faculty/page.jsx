@@ -63,11 +63,11 @@ export default function FacultyLoginPage() {
             setIsLoading(false);
         }
     };
-    return (<div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-50 to-slate-100 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="space-y-1">
+    return (<div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-50 via-white to-slate-100 p-4">
+      <Card className="w-full max-w-md shadow-md">
+        <CardHeader className="space-y-2">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center text-sm text-slate-600 hover:text-slate-900" aria-label="Return to the home page">
+            <Link href="/" className="inline-flex items-center text-sm text-slate-700 hover:text-slate-900" aria-label="Return to the home page">
               <ArrowLeft className="mr-2 h-4 w-4"/>
               Back to home
             </Link>
@@ -95,13 +95,13 @@ export default function FacultyLoginPage() {
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
+            <Button type="submit" className="w-full rounded-md" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
         </CardContent>
         <CardFooter className="flex flex-col space-y-4">
-          <div className="text-center text-sm text-slate-600" aria-label="Faculty demo credentials">
+          <div className="text-center text-sm text-slate-700" aria-label="Faculty demo credentials">
             <p>Demo Credentials (testing only):</p>
             <p>Email: faculty@institution.edu</p>
             <p>Password: faculty123</p>
