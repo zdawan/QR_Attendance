@@ -27,6 +27,17 @@ import {
   evaluateAdminLoginAuditRule,
   getAdminLoginAuditSummary as getAuditMatrixSummary,
 } from "../admin/AdminLoginAuditMatrix";
+import * as authRequestState from "../admin/adminAuthRequestState";
+import * as authRouteGuard from "../admin/adminAuthRouteGuard";
+import * as abusePrevention from "../admin/AdminLoginAbusePreventionPlan";
+import * as accessibilityMatrix from "../admin/AdminLoginAccessibilityMatrix";
+import * as accessibilityRecovery from "../admin/AdminLoginAccessibilityRecoveryPlan";
+import * as accessReview from "../admin/AdminLoginAccessReviewPlan";
+import * as apiContracts from "../admin/AdminLoginApiContracts";
+import * as apiResponses from "../admin/AdminLoginApiResponseMatrix";
+import * as errorCatalog from "../admin/AdminLoginErrorCatalog";
+import * as fieldContracts from "../admin/AdminLoginFieldContracts";
+import * as featureFlags from "../admin/AdminLoginFeatureFlags";
 
 const ROLE = "faculty";
 const LOGIN_ROUTE = "/login/faculty";
@@ -102,6 +113,40 @@ export function getFacultyLoginPolicySummary() {
     actions: getAdminLoginActionSummary(FACULTY_LOGIN_ACTION_MATRIX),
     auditEvents: getAuditEventSummary(FACULTY_LOGIN_AUDIT_EVENTS),
     auditRules: getAuditMatrixSummary(FACULTY_LOGIN_AUDIT_MATRIX),
+  };
+}
+
+export const createFacultyAuthState = (options = {}) => authRequestState.createAuthState({ ...options, role: ROLE });
+
+export const createFacultyRouteRules = () => [
+  authRouteGuard.createRouteRule("/faculty/dashboard", {
+    access: authRouteGuard.ROUTE_ACCESS.ROLE,
+    roles: [ROLE],
+    redirect: LOGIN_ROUTE,
+    label: "Faculty dashboard",
+  }),
+];
+
+export const evaluateFacultyRoute = (pathname, session, options = {}) => authRouteGuard.createNavigationDecision(
+  pathname,
+  session,
+  { ...options, rules: createFacultyRouteRules(), fallback: LOGIN_ROUTE },
+);
+
+export function getFacultyLoginReadiness() {
+  return {
+    ...getFacultyLoginPolicySummary(),
+    request: authRequestState.authRequestMetadata,
+    routeGuard: authRouteGuard.guardMetadata,
+    abusePrevention: abusePrevention.getAdminLoginAbuseSummary(),
+    accessibility: accessibilityMatrix.getAdminLoginAccessibilitySummary(),
+    accessibilityRecovery: accessibilityRecovery.getAdminLoginAccessibilityRecoverySummary(),
+    accessReview: accessReview.getAdminLoginAccessSummary(),
+    api: apiContracts.getAdminLoginApiSummary(),
+    responses: apiResponses.getAdminLoginResponseSummary(),
+    errors: errorCatalog.getAdminLoginErrorSummary(),
+    fields: fieldContracts.getAdminLoginFieldSummary(),
+    featureFlags: featureFlags.getAdminLoginFeatureFlagSummary(),
   };
 }
 
