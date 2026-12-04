@@ -67,7 +67,7 @@ export default function FacultyLoginPage() {
       <Card className="w-full max-w-md px-1 shadow-md sm:px-2">
         <CardHeader className="space-y-2">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center text-sm text-slate-700 transition-colors duration-200 hover:text-slate-900" aria-label="Return to the home page">
+            <Link href="/" className="inline-flex items-center text-sm text-slate-700 transition-colors duration-200 motion-reduce:transition-none hover:text-slate-900" aria-label="Return to the home page">
               <ArrowLeft className="mr-2 h-4 w-4"/>
               Back to home
             </Link>
@@ -83,19 +83,19 @@ export default function FacultyLoginPage() {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
-              <Label htmlFor="email">Faculty email</Label>
+              <Label htmlFor="email" className="font-medium">Faculty email</Label>
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required aria-required="true"/>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Faculty password</Label>
-              <div className="relative">
+              <Label htmlFor="password" className="font-medium">Faculty password</Label>
+              <div className="relative rounded-md focus-within:ring-2 focus-within:ring-slate-200">
                 <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" enterKeyHint="done" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="pr-10" required aria-required="true"/>
                 <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide faculty password" : "Show faculty password"} title={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
                   {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true"/> : <Eye className="h-4 w-4" aria-hidden="true"/>}
                 </button>
               </div>
             </div>
-            <Button type="submit" className="min-h-11 w-full rounded-md transition-colors duration-200" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
+            <Button type="submit" className="min-h-11 w-full rounded-md transition-colors duration-200 motion-reduce:transition-none" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
@@ -103,8 +103,8 @@ export default function FacultyLoginPage() {
         <CardFooter className="flex flex-col space-y-4">
           <div className="text-center text-sm text-slate-700" aria-label="Faculty demo credentials">
             <p>Demo Credentials (testing only):</p>
-            <p>Email: faculty@institution.edu</p>
-            <p>Password: faculty123</p>
+            <p className="select-text font-mono text-xs">Email: faculty@institution.edu</p>
+            <p className="select-text font-mono text-xs">Password: faculty123</p>
           </div>
         </CardFooter>
       </Card>
