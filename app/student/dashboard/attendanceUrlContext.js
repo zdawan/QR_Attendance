@@ -43,6 +43,16 @@ export const ROUTE_LIMITS = Object.freeze({
   identifierLength: 128,
 });
 
+export const ATTENDANCE_ROUTE_SEGMENTS = Object.freeze([
+  "student",
+  "faculty",
+  "attendance",
+  "dashboard",
+  "login",
+  "history",
+  "qr-generator",
+]);
+
 const LOCALE_RE = /^[a-z]{2}(?:-[a-z]{2})?$/i;
 const VERSION_RE = /^v\d+(?:\.\d+)?$/i;
 const NUMERIC_ID_RE = /^\d{1,20}$/;
@@ -551,11 +561,66 @@ export function compareRouteContext(first, second) {
   };
 }
 
+/**
+ * Adds attendance-specific meaning to the generic route context.
+ * This keeps dashboard URL checks consistent with the student/faculty flows
+ * without changing the lower-level URL parser used by other screens.
+ */
+export function getAttendanceRouteContext(value) {
+  const context = getRouteContext(value);
+  const segments = context.route?.segments || [];
+  const normalizedSegments = segments.map(lower);
+  const role = normalizedSegments.includes("student")
+    ? "student"
+    : normalizedSegments.includes("faculty")
+      ? "faculty"
+      : "unknown";
+  const isAttendanceRoute = normalizedSegments.some((segment) => ATTENDANCE_ROUTE_SEGMENTS.includes(segment));
+
+  return {
+    ...context,
+    attendance: {
+      role,
+      isAttendanceRoute,
+      isSecure: Boolean(context.protocol?.secure),
+      isShareable: Boolean(context.valid && context.protocol?.secure && isAttendanceRoute),
+      section: normalizedSegments.includes("history")
+        ? "history"
+        : normalizedSegments.includes("qr-generator")
+          ? "qr-generator"
+          : normalizedSegments.includes("dashboard")
+            ? "dashboard"
+            : "general",
+    },
+  };
+}
+
+export function isSafeAttendanceUrl(value, options = {}) {
+  const context = getAttendanceRouteContext(value);
+  const requireHttps = options.requireHttps !== false;
+  return Boolean(
+    context.valid
+      && context.protocol?.supported
+      && (!requireHttps || context.protocol.secure)
+      && context.attendance.isAttendanceRoute,
+  );
+}
+
+export function getAttendanceRouteLabel(value) {
+  const context = getAttendanceRouteContext(value);
+  if (!context.valid) return "Invalid attendance URL";
+  if (context.attendance.role === "student") return "Student attendance route";
+  if (context.attendance.role === "faculty") return "Faculty attendance route";
+  return context.route.label || "Attendance route";
+}
+
 const urlContextParsing = {
   ROUTE_KINDS,
   createRouteAudit,
   createRouteContextExport,
   createRoutePreview,
+  getAttendanceRouteContext,
+  getAttendanceRouteLabel,
   getContextSummary,
   getRouteBreadcrumbs,
   getRouteContext,
@@ -567,6 +632,7 @@ const urlContextParsing = {
   parseRoutePath,
   routeMatches,
   serializeRouteContext,
+  isSafeAttendanceUrl,
 };
 
 export default urlContextParsing;
