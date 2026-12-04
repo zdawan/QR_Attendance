@@ -75,7 +75,7 @@ export default function FacultyLoginPage() {
               <QrCode className="h-5 w-5 text-slate-800" aria-hidden="true"/>
             </div>
           </div>
-          <CardTitle className="text-2xl">Faculty Account Login</CardTitle>
+          <CardTitle className="text-2xl tracking-tight">Faculty Account Login</CardTitle>
           <CardDescription id="faculty-login-help" className="leading-relaxed">
             Enter your email and password to access your account.
           </CardDescription>
