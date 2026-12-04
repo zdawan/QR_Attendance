@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.dev',
+  title: 'Smart Attendance System',
+  description: 'Smart QR-based attendance management system for students, faculty, and administrators.',
 }
 
 export default function RootLayout({

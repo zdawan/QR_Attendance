@@ -1,5 +1,5 @@
 {
-  "name": "my-v0-project",
+  "name": "smart-attendance-system",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -72,7 +72,7 @@
   "directories": {
     "lib": "lib"
   },
-  "author": "",
+  "author": "Smart Attendance Team",
   "license": "ISC",
-  "description": ""
+  "description": "Smart QR-based attendance management system for students, faculty, and administrators."
 }
