@@ -71,7 +71,7 @@ export default function FacultyLoginPage() {
               Back to home
             </Link>
             <div className="flex items-center gap-2">
-              <QrCode className="h-5 w-5 text-slate-800"/>
+              <QrCode className="h-5 w-5 text-slate-800" aria-hidden="true"/>
             </div>
           </div>
           <CardTitle className="text-2xl">Faculty Login</CardTitle>
