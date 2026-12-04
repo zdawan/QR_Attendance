@@ -8,6 +8,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { QrCode, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { getFacultyLoginReadiness } from "./FacultyLoginPolicy";
+import { getFacultyLoginModuleStatus } from "./FacultyLoginModules";
+
+const facultyLoginPolicy = getFacultyLoginReadiness();
+const facultyLoginModules = getFacultyLoginModuleStatus();
+
 export default function FacultyLoginPage() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
@@ -64,7 +70,7 @@ export default function FacultyLoginPage() {
         }
     };
     return (<div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-50 via-white to-slate-100 p-4">
-      <Card className="w-full max-w-md px-1 shadow-md transition-shadow duration-200 hover:shadow-lg motion-reduce:transition-none sm:px-2">
+      <Card className="w-full max-w-md bg-white/95 px-1 shadow-md transition-shadow duration-200 hover:shadow-lg motion-reduce:transition-none sm:px-2">
         <CardHeader className="space-y-2">
           <div className="flex items-center justify-between">
             <Link href="/" className="inline-flex items-center rounded px-1 text-sm text-slate-700 transition-colors duration-200 motion-reduce:transition-none hover:bg-slate-50 hover:text-slate-900" aria-label="Return to the home page">
@@ -81,7 +87,7 @@ export default function FacultyLoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help" data-login-role={facultyLoginPolicy.role} data-access-rules={facultyLoginPolicy.access.total} data-login-modules={facultyLoginModules.total} data-login-policy-status={facultyLoginPolicy.routeGuard.supportsRoles ? "ready" : "review"}>
             <div className="space-y-2">
               <Label htmlFor="email" className="font-medium">Faculty email</Label>
               <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required aria-required="true"/>
