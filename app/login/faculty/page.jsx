@@ -46,7 +46,7 @@ export default function FacultyLoginPage() {
             else {
                 toast({
                     title: "Login failed",
-                    description: "Invalid email or password. Try the demo credentials.",
+                    description: "Please check your email and password, then try again.",
                     variant: "destructive",
                 });
             }
