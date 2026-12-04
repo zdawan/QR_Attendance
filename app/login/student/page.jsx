@@ -10,7 +10,7 @@ import { QrCode, ArrowLeft } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getStudentByRegisterNumber } from "@/lib/virtual-storage";
 import { getStudentLoginReadiness } from "./StudentLoginPolicy";
-import { getStudentLoginModuleStatus } from "./StudentLoginModules";
+import { getStudentLoginModuleStatus } from "./StudentLoginModuleRegistry";
 
 const studentLoginPolicy = getStudentLoginReadiness();
 const studentLoginModules = getStudentLoginModuleStatus();
