@@ -95,7 +95,7 @@ export default function FacultyLoginPage() {
                 </button>
               </div>
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
+            <Button type="submit" className="w-full rounded-md" disabled={isLoading} aria-busy={isLoading} aria-live="polite">
               {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
