@@ -67,7 +67,7 @@ export default function FacultyLoginPage() {
       <Card className="w-full max-w-md px-1 shadow-md transition-shadow duration-200 hover:shadow-lg motion-reduce:transition-none sm:px-2">
         <CardHeader className="space-y-2">
           <div className="flex items-center justify-between">
-            <Link href="/" className="inline-flex items-center text-sm text-slate-700 transition-colors duration-200 motion-reduce:transition-none hover:text-slate-900" aria-label="Return to the home page">
+            <Link href="/" className="inline-flex items-center rounded px-1 text-sm text-slate-700 transition-colors duration-200 motion-reduce:transition-none hover:bg-slate-50 hover:text-slate-900" aria-label="Return to the home page">
               <ArrowLeft className="mr-2 h-4 w-4"/>
               Back to home
             </Link>
