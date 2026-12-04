@@ -80,7 +80,7 @@ export default function FacultyLoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" type="email" autoComplete="email" placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
