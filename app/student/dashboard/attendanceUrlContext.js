@@ -614,6 +614,18 @@ export function getAttendanceRouteLabel(value) {
   return context.route.label || "Attendance route";
 }
 
+export function getAttendanceRouteMetadata(value) {
+  const context = getAttendanceRouteContext(value);
+  return {
+    label: getAttendanceRouteLabel(value),
+    role: context.attendance.role,
+    section: context.attendance.section,
+    secure: context.attendance.isSecure,
+    shareable: context.attendance.isShareable,
+    pathname: context.route.pathname,
+  };
+}
+
 const urlContextParsing = {
   ROUTE_KINDS,
   createRouteAudit,
@@ -621,6 +633,7 @@ const urlContextParsing = {
   createRoutePreview,
   getAttendanceRouteContext,
   getAttendanceRouteLabel,
+  getAttendanceRouteMetadata,
   getContextSummary,
   getRouteBreadcrumbs,
   getRouteContext,
