@@ -9,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { QrCode, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { getFacultyLoginReadiness } from "./FacultyLoginPolicy";
-import { getFacultyLoginModuleStatus } from "./FacultyLoginModules";
+import { getFacultyLoginModuleStatus } from "./FacultyLoginModuleRegistry";
 
 const facultyLoginPolicy = getFacultyLoginReadiness();
 const facultyLoginModules = getFacultyLoginModuleStatus();
