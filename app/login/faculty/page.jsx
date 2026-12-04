@@ -84,12 +84,12 @@ export default function FacultyLoginPage() {
           <form onSubmit={handleSubmit} className="space-y-4" aria-label="Faculty login form" aria-describedby="faculty-login-help">
             <div className="space-y-2">
               <Label htmlFor="email">Faculty email</Label>
-              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required/>
+              <Input id="email" name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="none" autoCorrect="off" enterKeyHint="next" spellCheck={false} placeholder="faculty@institution.edu" value={email} onChange={(e) => setEmail(e.target.value)} required aria-required="true"/>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Faculty password</Label>
               <div className="relative">
-                <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" enterKeyHint="done" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="pr-10" required/>
+                <Input id="password" name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" autoCapitalize="none" autoCorrect="off" enterKeyHint="done" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} className="pr-10" required aria-required="true"/>
                 <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-slate-500 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide faculty password" : "Show faculty password"} title={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
                   {showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true"/> : <Eye className="h-4 w-4" aria-hidden="true"/>}
                 </button>
@@ -101,7 +101,7 @@ export default function FacultyLoginPage() {
           </form>
         </CardContent>
         <CardFooter className="flex flex-col space-y-4">
-          <div className="text-center text-sm text-slate-600">
+          <div className="text-center text-sm text-slate-600" aria-label="Faculty demo credentials">
             <p>Demo Credentials (testing only):</p>
             <p>Email: faculty@institution.edu</p>
             <p>Password: faculty123</p>
